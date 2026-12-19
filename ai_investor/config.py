@@ -1,0 +1,40 @@
+"""Configuracion central de AI Investor (fase 1).
+
+Todo es simulacion. Ningun valor de este archivo mueve dinero real.
+"""
+
+# Capital virtual inicial, en pesos colombianos
+CAPITAL_INICIAL_COP = 50_000
+
+# Activos que se estudian en la fase 1 (ETF que cotizan en dolares)
+#   SPY: indice S&P 500 (acciones grandes de EE. UU.)
+#   QQQ: Nasdaq 100 (tecnologicas)
+#   GLD: oro
+#   TLT: bonos del Tesoro de EE. UU. a largo plazo
+ACTIVOS = ["SPY", "QQQ", "GLD", "TLT"]
+
+# Ticker de Yahoo Finance para la tasa de cambio (pesos por dolar)
+TICKER_USDCOP = "COP=X"
+
+# Periodo de datos historicos
+FECHA_INICIO = "2015-01-01"
+
+# Fecha que separa entrenamiento (antes) y prueba fuera de muestra (despues).
+# Los parametros solo se eligen mirando datos anteriores a esta fecha.
+FECHA_CORTE = "2022-01-01"
+
+# Costes hipoteticos: comision por operacion, en tanto por uno (0.005 = 0,5 %)
+COMISION = 0.005
+
+# Limites de riesgo
+MAX_PESO_POR_ACTIVO = 0.30   # ningun activo puede pasar del 30 % de la cartera
+APALANCAMIENTO = False       # prohibido en el prototipo
+POSICIONES_CORTAS = False    # prohibido en el prototipo
+
+# Parametros de la estrategia de medias moviles
+MEDIA_CORTA = 50
+MEDIA_LARGA = 200
+
+# Carpeta donde se guardan datos y resultados
+CARPETA_DATOS = "datos"
+CARPETA_RESULTADOS = "resultados"
