@@ -32,6 +32,8 @@ def preparar_datos(guardar=True):
     usdcop = descargar_precios([config.TICKER_USDCOP])[config.TICKER_USDCOP]
 
     informe_calidad = revisar_calidad(precios_usd)
+    usdcop, descartados = limpiar_tasa(usdcop)
+    informe_calidad["USDCOP"] = {"datos_erroneos_descartados": descartados}
 
     # La tasa de cambio y las bolsas no abren los mismos dias:
     # se usa el ultimo valor conocido de la tasa (nunca uno futuro).
@@ -45,6 +47,28 @@ def preparar_datos(guardar=True):
         usdcop.to_csv(os.path.join(config.CARPETA_DATOS, f"usdcop_{sello}.csv"))
 
     return precios_cop, usdcop, informe_calidad
+
+
+def limpiar_tasa(tasa, tolerancia=0.15, ventana=10):
+    """Quita datos imposibles de la tasa USD/COP.
+
+    Yahoo Finance tiene dias con la tasa dividida por 10 o por 100
+    (por ejemplo 24 en lugar de 2.431). Se descarta todo valor que se aleje
+    mas de un 15 % de la mediana de los dias ANTERIORES (nunca de los
+    posteriores) y se sustituye por el ultimo valor valido.
+    """
+    tasa = tasa.copy()
+    descartados = 0
+    # se repite por si un dato malo contamino la mediana de los siguientes
+    for _ in range(5):
+        referencia = tasa.rolling(ventana, min_periods=3).median().shift(1)
+        malos = (tasa / referencia - 1).abs() > tolerancia
+        if not malos.any():
+            break
+        descartados += int(malos.sum())
+        tasa[malos] = float("nan")
+        tasa = tasa.ffill()
+    return tasa, descartados
 
 
 def revisar_calidad(precios):
