@@ -46,7 +46,7 @@ CARPETA_INFORMES = "informes"
 
 # Minimo de dias en vivo antes de sacar conclusiones sobre el modelo
 DIAS_MINIMOS_EVALUACION = 60
-VERSION_MODELO = "0.2"
+VERSION_MODELO = "0.2.1"
 
 import os as _os
 FECHA_INICIO_VIVO = _os.environ.get("AI_INICIO_VIVO", FECHA_INICIO_VIVO)  # solo para pruebas

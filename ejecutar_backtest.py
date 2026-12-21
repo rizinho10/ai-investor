@@ -34,7 +34,9 @@ def main():
     # Las medias se calculan con todo el historico (solo miran hacia atras),
     # y despues se evalua cada tramo por separado.
     for nombre, funcion in ESTRATEGIAS.items():
-        pesos, rebalancear = funcion(precios)
+        # senal con el precio en USD; la cartera se valora en COP
+        precios_usd = precios.div(usdcop.reindex(precios.index), axis=0)
+        pesos, rebalancear = funcion(precios_usd)
         for tramo, (ini, fin) in {"entrenamiento": (None, config.FECHA_CORTE),
                                   "prueba": (config.FECHA_CORTE, None)}.items():
             p = precios.loc[ini:fin]

@@ -18,6 +18,11 @@ def main():
     hoy = datetime.now().strftime("%Y-%m-%d")
     precios_cop, usdcop, calidad = datos.preparar_datos(guardar=False)
     precios_usd = precios_cop.div(usdcop.reindex(precios_cop.index), axis=0)
+    # Si la bolsa de Nueva York aun no ha cerrado hoy (21:00 UTC), el ultimo dato
+    # es un precio a mitad de sesion y no un cierre: se descarta.
+    ahora_utc = datetime.utcnow()
+    if ahora_utc.hour < 21 and precios_cop.index[-1].date() == ahora_utc.date():
+        precios_cop, precios_usd = precios_cop.iloc[:-1], precios_usd.iloc[:-1]
 
     vivo = precios_cop.loc[config.FECHA_INICIO_VIVO:]
     os.makedirs(config.CARPETA_INFORMES, exist_ok=True)
@@ -31,7 +36,8 @@ def main():
         if nombre == "comprar_y_mantener":
             pesos, reb = funcion(vivo)
         else:
-            pesos, reb = funcion(precios_cop)  # medias con todo el historico previo
+            # senal con el precio del activo en USD, para no mezclar la tendencia con la moneda
+            pesos, reb = funcion(precios_usd)
             pesos = pesos.loc[vivo.index]
         curva, ops = simulador.simular(vivo, pesos, reb, nombre)
         curva["tasa"] = usdcop.reindex(curva.index)
