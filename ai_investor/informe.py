@@ -25,7 +25,7 @@ def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo
     ref_curva, _ = simulaciones["comprar_y_mantener"]
     dias = len(curva)
 
-    v0, v1 = curva["valor_cop"].iloc[0], curva["valor_cop"].iloc[-1]
+    v0, v1 = config.CAPITAL_INICIAL_COP, curva["valor_cop"].iloc[-1]
     vprev = curva["valor_cop"].iloc[-2] if dias > 1 else v0
     efectivo = curva["efectivo_cop"].iloc[-1]
     L = []
@@ -42,7 +42,7 @@ def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo
     w(f"- Modelo en vivo: `{principal}` (versión {config.VERSION_MODELO}), desde {config.FECHA_INICIO_VIVO} ({dias} sesiones).")
     w(f"- Valor inicial: {cop(v0)} ({usd(v0 / curva['tasa'].iloc[0])}).")
     w(f"- Valor actual: {cop(v1)} ({usd(v1 / tasa)}).")
-    w(f"- Resultado simulado: {cop(v1 - v0)}, de los cuales {cop(-ops['comision_cop'].sum() if len(ops) else 0)} son comisiones hipotéticas.")
+    w(f"- Resultado simulado: {cop(v1 - v0)}, de los cuales {cop(ops['comision_cop'].sum() if len(ops) else 0)} se fueron en comisiones hipotéticas.")
     w(f"- Rentabilidad del día: {pct(v1 / vprev - 1)}. Acumulada en COP: {pct(v1 / v0 - 1)}. "
       f"Acumulada en USD: {pct((v1 / tasa) / (v0 / curva['tasa'].iloc[0]) - 1)}.")
     w(f"- Aportes adicionales: 0 COP.")

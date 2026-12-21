@@ -43,7 +43,8 @@ def main():
         curva["tasa"] = usdcop.reindex(curva.index)
         m = metricas.calcular(curva, ops)
         usd_serie = curva["valor_cop"] / curva["tasa"]
-        m["rentabilidad_usd"] = round(usd_serie.iloc[-1] / usd_serie.iloc[0] - 1, 4)
+        usd_inicial = config.CAPITAL_INICIAL_COP / curva["tasa"].iloc[0]
+        m["rentabilidad_usd"] = round(usd_serie.iloc[-1] / usd_inicial - 1, 4)
         sims[nombre], mets[nombre] = (curva, ops), m
 
     tecnico = indicadores.resumen_tecnico(precios_usd, config.MEDIA_CORTA, config.MEDIA_LARGA)

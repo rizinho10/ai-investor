@@ -5,12 +5,14 @@ import numpy as np
 DIAS_BURSATILES = 252
 
 
-def calcular(curva, operaciones):
+def calcular(curva, operaciones, capital=None):
+    from . import config
+    capital = capital or config.CAPITAL_INICIAL_COP
     valor = curva["valor_cop"]
     rend = valor.pct_change().dropna()
     anios = len(valor) / DIAS_BURSATILES
 
-    total = valor.iloc[-1] / valor.iloc[0] - 1
+    total = valor.iloc[-1] / capital - 1  # incluye la comision de la primera compra
     anual = (1 + total) ** (1 / anios) - 1 if anios > 0 else np.nan
     vol = rend.std() * np.sqrt(DIAS_BURSATILES)
     # Sharpe simplificado con tasa libre de riesgo 0 (limitacion documentada)
@@ -18,7 +20,7 @@ def calcular(curva, operaciones):
     caida = (valor / valor.cummax() - 1).min()
 
     return {
-        "valor_inicial_cop": round(valor.iloc[0], 0),
+        "valor_inicial_cop": capital,
         "valor_final_cop": round(valor.iloc[-1], 0),
         "rentabilidad_total": round(total, 4),
         "rentabilidad_anual": round(anual, 4),
