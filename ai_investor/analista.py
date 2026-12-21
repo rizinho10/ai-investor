@@ -89,7 +89,7 @@ def regimen(precios_usd, macro, usdcop):
                  f"{'sobre' if b.iloc[-1] > b.rolling(200).mean().iloc[-1] else 'bajo'} su media de 200 días.")
 
     lectura = ("favorable" if alertas == 0 else "mixto" if alertas == 1 else "defensivo")
-    L.append(f"- **Lectura del régimen: {lectura}** ({alertas} señales de riesgo de 3 posibles: tendencia del S&P 500, VIX ≥ 25, curva invertida).")
+    L.append(f"- **Lectura del régimen: {lectura}** ({alertas} {'señal' if alertas == 1 else 'señales'} de riesgo de 3 posibles: tendencia del S&P 500, VIX ≥ 25, curva invertida).")
     return L, lectura
 
 

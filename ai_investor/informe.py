@@ -89,6 +89,8 @@ def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo
     w("- Noticias: el sistema no tiene una fuente automática y verificable, así que no las incluye para no inventar nada. El contexto macro medible está en la sección de análisis.")
     malos = calidad.get("USDCOP", {}).get("datos_erroneos_descartados", 0)
     w(f"- Calidad de datos: {malos} valores erróneos de la tasa USD/COP descartados en el histórico.")
+    if calidad.get("descartados"):
+        w(f"- **Aviso:** hoy no se pudieron descargar {', '.join(calidad['descartados'])}. Quedan fuera del análisis y de la cartera hasta que vuelvan los datos.")
     w("")
 
     w("## 5. Evaluación del modelo")

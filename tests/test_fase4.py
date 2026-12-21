@@ -59,3 +59,23 @@ def test_var_y_estres():
     w = pd.Series({"SPY": 0.5, "TLT": 0.5})
     var, cvar = riesgo.var_cvar(w, p.pct_change())
     assert cvar <= var < 0.05
+
+
+def test_reintenta_ticker_que_falla(monkeypatch):
+    idx = pd.bdate_range("2024-01-01", periods=5)
+    llamadas = []
+
+    def falso(tickers, inicio=None):
+        llamadas.append(list(tickers))
+        if tickers == ["COP=X"]:
+            return pd.DataFrame({"COP=X": 4000.0}, index=idx)
+        df = pd.DataFrame({t: 100.0 for t in tickers}, index=idx)
+        if len(tickers) > 1:
+            df["EEM"] = np.nan  # fallo puntual en la descarga conjunta
+        return df
+
+    monkeypatch.setattr(datos, "descargar_precios", falso)
+    p, tasa, cal = datos.preparar_universo(["SPY", "EEM"])
+    assert cal["descartados"] == []
+    assert p["EEM"].notna().all()
+    assert ["EEM"] in llamadas

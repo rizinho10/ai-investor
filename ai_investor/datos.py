@@ -107,6 +107,15 @@ def preparar_universo(activos=None, inicio=config.FECHA_INICIO):
     activos = activos or config.ACTIVOS_UNIVERSO
     crudo = descargar_precios(activos, inicio)
     vacios = [a for a in activos if a not in crudo.columns or crudo[a].dropna().empty]
+    # yfinance falla a veces con un ticker suelto (p. ej. "database is locked"): se reintenta uno a uno
+    for a in list(vacios):
+        try:
+            serie = descargar_precios([a], inicio)[a]
+        except Exception:
+            continue
+        if not serie.dropna().empty:
+            crudo = crudo.join(serie.rename(a), how="outer") if a not in crudo.columns else crudo.assign(**{a: serie})
+            vacios.remove(a)
     crudo = crudo[[a for a in activos if a not in vacios]]
     precios_usd = alinear_calendario(crudo)
 

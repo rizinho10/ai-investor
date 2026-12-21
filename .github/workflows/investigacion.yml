@@ -32,5 +32,8 @@ jobs:
           git config user.name "ai-investor-bot"
           git config user.email "actions@github.com"
           git add -f resultados/*.json resultados/*.log
-          git diff --cached --quiet || git commit -m "Resultados de ${{ inputs.fase }} $(date -u +%F)"
-          git pull --rebase && git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Resultados de ${{ inputs.fase }} $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
