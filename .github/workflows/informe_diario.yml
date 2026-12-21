@@ -4,7 +4,12 @@ on:
   schedule:
     # De lunes a viernes a las 22:37 UTC, despues del cierre de la bolsa de Nueva York
     - cron: "37 22 * * 1-5"
-  workflow_dispatch: {}   # permite lanzarlo a mano desde la pestana Actions
+  workflow_dispatch:      # permite lanzarlo a mano desde la pestana Actions
+    inputs:
+      inicio_prueba:
+        description: "Solo pruebas: fecha de inicio en vivo simulada (AAAA-MM-DD). Si se rellena, no se guarda nada."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -20,7 +25,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python informe_diario.py
+        env:
+          AI_INICIO_VIVO: ${{ inputs.inicio_prueba || '2026-12-21' }}
       - name: Guardar informe en el repositorio
+        if: ${{ !inputs.inicio_prueba }}
         run: |
           git config user.name "ai-investor-bot"
           git config user.email "actions@github.com"
