@@ -49,7 +49,7 @@ def main():
 
     tecnico = indicadores.resumen_tecnico(precios_usd, config.MEDIA_CORTA, config.MEDIA_LARGA)
     ultima = vivo.index[-1].date().isoformat()
-    texto = informe.generar(hoy, usdcop.iloc[-1], ultima, sims, tecnico, calidad, mets)
+    texto = informe.generar(hoy, sims["cruce_medias"][0]["tasa"].iloc[-1], ultima, sims, tecnico, calidad, mets)
 
     ruta = os.path.join(config.CARPETA_INFORMES, f"{ultima}.md")
     with open(ruta, "w", encoding="utf-8") as f:
