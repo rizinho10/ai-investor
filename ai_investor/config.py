@@ -38,3 +38,15 @@ MEDIA_LARGA = 200
 # Carpeta donde se guardan datos y resultados
 CARPETA_DATOS = "datos"
 CARPETA_RESULTADOS = "resultados"
+
+# Fase 2: simulacion "en vivo" (forward test). Desde esta fecha el sistema
+# solo ve cada dia los datos que ya existen; es la prueba que de verdad cuenta.
+FECHA_INICIO_VIVO = "2026-12-21"
+CARPETA_INFORMES = "informes"
+
+# Minimo de dias en vivo antes de sacar conclusiones sobre el modelo
+DIAS_MINIMOS_EVALUACION = 60
+VERSION_MODELO = "0.2"
+
+import os as _os
+FECHA_INICIO_VIVO = _os.environ.get("AI_INICIO_VIVO", FECHA_INICIO_VIVO)  # solo para pruebas

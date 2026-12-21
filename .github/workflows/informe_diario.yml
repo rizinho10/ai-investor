@@ -1,0 +1,29 @@
+name: Informe diario
+
+on:
+  schedule:
+    # De lunes a viernes a las 22:37 UTC, despues del cierre de la bolsa de Nueva York
+    - cron: "37 22 * * 1-5"
+  workflow_dispatch: {}   # permite lanzarlo a mano desde la pestana Actions
+
+permissions:
+  contents: write
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python informe_diario.py
+      - name: Guardar informe en el repositorio
+        run: |
+          git config user.name "ai-investor-bot"
+          git config user.email "actions@github.com"
+          git add informes
+          git diff --cached --quiet || git commit -m "Informe diario $(date -u +%F)"
+          git push

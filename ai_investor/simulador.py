@@ -64,7 +64,7 @@ def simular(precios, pesos, rebalancear, nombre, capital=config.CAPITAL_INICIAL_
             pesos_previos = objetivo
 
         valor = efectivo + sum(unidades[a] * fila[a] for a in unidades)
-        valores.append((fecha, valor, efectivo))
+        valores.append((fecha, valor, efectivo, *[unidades[a] * fila[a] for a in precios.columns]))
 
-    curva = pd.DataFrame(valores, columns=["fecha", "valor_cop", "efectivo_cop"]).set_index("fecha")
+    curva = pd.DataFrame(valores, columns=["fecha", "valor_cop", "efectivo_cop", *[f"pos_{a}" for a in precios.columns]]).set_index("fecha")
     return curva, pd.DataFrame(operaciones)
