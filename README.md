@@ -65,4 +65,18 @@ El informe diario incluye ahora una sección de análisis: régimen de mercado (
 
 Para repetir una investigación con datos reales: pestaña Actions → "Investigacion (backtests)" → Run workflow.
 
+## Skills de Claude Code
+
+En `.claude/skills/` hay cinco skills de investigacion y simulacion (ninguna opera con dinero real ni se conecta a brokers):
+
+| Skill | Para que sirve |
+|---|---|
+| `/market-research` | Investigar mercados, activos y contexto macro con fuentes y fechas |
+| `/quantitative-analysis` | Metricas, correlaciones y comprobar si un resultado es ruido |
+| `/backtesting-lab` | Probar estrategias con protocolo fijado antes, costes y prueba fuera de muestra |
+| `/portfolio-risk-auditor` | Revisar limites, volatilidad, VaR/CVaR, estres y que no haya conexiones reales |
+| `/daily-investor-report` | Leer, generar o resumir el informe diario |
+
+Instalacion en Windows: no hace falta instalador. Basta con tener el repositorio actualizado (`git pull`) y abrir Claude Code dentro de la carpeta del proyecto; Claude Code carga solo las skills de `.claude/skills/`. Para verlas, escribe `/` en Claude Code o pregunta "que skills tienes".
+
 Autor: Jose David Rizo Rodriguez
