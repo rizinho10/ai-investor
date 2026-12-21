@@ -1,0 +1,28 @@
+Activos: ['SPY', 'QQQ', 'EFA', 'EEM', 'COLO', 'VNQ', 'IEF', 'TLT', 'TIP', 'GLD', 'DBC', 'BTC-USD', 'ETH-USD'] | descartados: []
+  SPY      desde 2015-01-02
+  QQQ      desde 2015-01-02
+  EFA      desde 2015-01-02
+  EEM      desde 2015-01-02
+  COLO     desde 2015-01-02
+  VNQ      desde 2015-01-02
+  IEF      desde 2015-01-02
+  TLT      desde 2015-01-02
+  TIP      desde 2015-01-02
+  GLD      desde 2015-01-02
+  DBC      desde 2015-01-02
+  BTC-USD  desde 2015-01-02
+  ETH-USD  desde 2017-11-09
+
+modelo                   tramo              rent   anual    vol sharpe   caida calmar  ops
+referencia               entrenamiento  +2141.4%  +56.0%  50.4%   1.14  -66.7%   0.84   12
+referencia               prueba            +9.9%   +1.9%  20.4%   0.20  -19.2%   0.10   13
+tendencia                entrenamiento   +199.4%  +17.0%  15.7%   1.08  -14.6%   1.16  165
+tendencia                prueba            +4.1%   +0.8%  13.8%   0.13  -19.1%   0.04  155
+paridad_riesgo           entrenamiento   +130.8%  +12.7%  16.9%   0.79  -12.8%   0.99  136
+paridad_riesgo           prueba            +0.6%   +0.1%  17.8%   0.10  -19.1%   0.01  123
+analista                 entrenamiento   +118.8%  +11.8%  15.4%   0.80  -10.9%   1.08  318
+analista                 prueba           -12.2%   -2.6%  15.8%  -0.08  -26.2%  -0.10  243
+solo_SPY (informativo)   entrenamiento   +348.9%  +23.9%  26.0%   0.96  -20.2%   1.18    1
+solo_SPY (informativo)   prueba           +37.4%   +6.6%  24.4%   0.39  -26.0%   0.25    1
+
+Veredicto: {'tendencia': 'rechazado', 'paridad_riesgo': 'rechazado', 'analista': 'rechazado'} -> modelo en vivo: referencia

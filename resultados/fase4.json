@@ -1,0 +1,181 @@
+{
+  "fecha": "2026-12-21T18:09",
+  "activos": [
+    "SPY",
+    "QQQ",
+    "EFA",
+    "EEM",
+    "COLO",
+    "VNQ",
+    "IEF",
+    "TLT",
+    "TIP",
+    "GLD",
+    "DBC",
+    "BTC-USD",
+    "ETH-USD"
+  ],
+  "descartados": [],
+  "resultados": {
+    "referencia": {
+      "entrenamiento": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 1120727.0,
+        "rentabilidad_total": 21.4145,
+        "rentabilidad_anual": 0.5597,
+        "volatilidad_anual": 0.5043,
+        "sharpe": 1.14,
+        "max_drawdown": -0.6671,
+        "num_operaciones": 12,
+        "comisiones_cop": 249.0,
+        "rentabilidad_usd": 12.0854,
+        "max_drawdown_usd": -0.6884,
+        "calmar": 0.84,
+        "efectivo_medio": 0.0
+      },
+      "prueba": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 54959.0,
+        "rentabilidad_total": 0.0992,
+        "rentabilidad_anual": 0.0193,
+        "volatilidad_anual": 0.2036,
+        "sharpe": 0.2,
+        "max_drawdown": -0.1919,
+        "num_operaciones": 13,
+        "comisiones_cop": 237.0,
+        "rentabilidad_usd": 0.301,
+        "max_drawdown_usd": -0.2535,
+        "calmar": 0.1,
+        "efectivo_medio": 0.048
+      }
+    },
+    "tendencia": {
+      "entrenamiento": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 149681.0,
+        "rentabilidad_total": 1.9936,
+        "rentabilidad_anual": 0.1697,
+        "volatilidad_anual": 0.1568,
+        "sharpe": 1.08,
+        "max_drawdown": -0.1464,
+        "num_operaciones": 165,
+        "comisiones_cop": 4697.0,
+        "rentabilidad_usd": 0.7476,
+        "max_drawdown_usd": -0.3093,
+        "calmar": 1.16,
+        "efectivo_medio": 0.4
+      },
+      "prueba": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 52033.0,
+        "rentabilidad_total": 0.0407,
+        "rentabilidad_anual": 0.0081,
+        "volatilidad_anual": 0.1375,
+        "sharpe": 0.13,
+        "max_drawdown": -0.1909,
+        "num_operaciones": 155,
+        "comisiones_cop": 2549.0,
+        "rentabilidad_usd": 0.2317,
+        "max_drawdown_usd": -0.2881,
+        "calmar": 0.04,
+        "efectivo_medio": 0.365
+      }
+    },
+    "paridad_riesgo": {
+      "entrenamiento": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 115392.0,
+        "rentabilidad_total": 1.3078,
+        "rentabilidad_anual": 0.127,
+        "volatilidad_anual": 0.1689,
+        "sharpe": 0.79,
+        "max_drawdown": -0.1283,
+        "num_operaciones": 136,
+        "comisiones_cop": 1663.0,
+        "rentabilidad_usd": 0.3473,
+        "max_drawdown_usd": -0.3018,
+        "calmar": 0.99,
+        "efectivo_medio": 0.175
+      },
+      "prueba": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 50288.0,
+        "rentabilidad_total": 0.0058,
+        "rentabilidad_anual": 0.0012,
+        "volatilidad_anual": 0.1784,
+        "sharpe": 0.1,
+        "max_drawdown": -0.1908,
+        "num_operaciones": 123,
+        "comisiones_cop": 954.0,
+        "rentabilidad_usd": 0.1904,
+        "max_drawdown_usd": -0.2223,
+        "calmar": 0.01,
+        "efectivo_medio": 0.066
+      }
+    },
+    "analista": {
+      "entrenamiento": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 109424.0,
+        "rentabilidad_total": 1.1885,
+        "rentabilidad_anual": 0.1185,
+        "volatilidad_anual": 0.154,
+        "sharpe": 0.8,
+        "max_drawdown": -0.1095,
+        "num_operaciones": 318,
+        "comisiones_cop": 6923.0,
+        "rentabilidad_usd": 0.2776,
+        "max_drawdown_usd": -0.3124,
+        "calmar": 1.08,
+        "efectivo_medio": 0.289
+      },
+      "prueba": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 43909.0,
+        "rentabilidad_total": -0.1218,
+        "rentabilidad_anual": -0.0259,
+        "volatilidad_anual": 0.1578,
+        "sharpe": -0.08,
+        "max_drawdown": -0.2623,
+        "num_operaciones": 243,
+        "comisiones_cop": 4192.0,
+        "rentabilidad_usd": 0.0394,
+        "max_drawdown_usd": -0.3087,
+        "calmar": -0.1,
+        "efectivo_medio": 0.224
+      }
+    },
+    "solo_SPY (informativo)": {
+      "entrenamiento": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 224439.0,
+        "rentabilidad_total": 3.4888,
+        "rentabilidad_anual": 0.2394,
+        "volatilidad_anual": 0.2597,
+        "sharpe": 0.96,
+        "max_drawdown": -0.2025,
+        "num_operaciones": 1,
+        "comisiones_cop": 249.0,
+        "calmar": 1.18
+      },
+      "prueba": {
+        "valor_inicial_cop": 50000,
+        "valor_final_cop": 68695.0,
+        "rentabilidad_total": 0.3739,
+        "rentabilidad_anual": 0.0663,
+        "volatilidad_anual": 0.2436,
+        "sharpe": 0.39,
+        "max_drawdown": -0.2601,
+        "num_operaciones": 1,
+        "comisiones_cop": 249.0,
+        "calmar": 0.25
+      }
+    }
+  },
+  "veredicto": {
+    "tendencia": "rechazado",
+    "paridad_riesgo": "rechazado",
+    "analista": "rechazado"
+  },
+  "modelo_elegido": "referencia"
+}
