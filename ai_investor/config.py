@@ -46,7 +46,7 @@ CARPETA_INFORMES = "informes"
 
 # Minimo de dias en vivo antes de sacar conclusiones sobre el modelo
 DIAS_MINIMOS_EVALUACION = 60
-VERSION_MODELO = "0.2.1"
+VERSION_MODELO = "0.4.0"
 
 import os as _os
 FECHA_INICIO_VIVO = _os.environ.get("AI_INICIO_VIVO", FECHA_INICIO_VIVO)  # solo para pruebas
@@ -86,3 +86,9 @@ MAX_PESO_POR_CLASE = {"cripto": 0.10, "acciones": 0.60, "inmobiliario": 0.15,
                       "bonos": 0.60, "materias_primas": 0.30}
 VOLATILIDAD_OBJETIVO = 0.10   # la cartera apunta a ~10 % de volatilidad anual
 HISTORIA_MINIMA = 252         # un activo no se compra con menos de 1 ano de datos
+
+# Resultado del protocolo de la fase 4 (resultados/fase4.json): ningun candidato
+# se acepto, asi que el modelo en vivo es la referencia multi-mercado. Los
+# candidatos se siguen "en la sombra" (se simulan, no deciden nada).
+MODELO_VIVO = "referencia"
+MODELOS_SOMBRA = ["tendencia", "paridad_riesgo", "analista"]

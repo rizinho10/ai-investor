@@ -18,11 +18,12 @@ def usd(x):
     return f"{x:,.2f} USD"
 
 
-def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo):
+def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo,
+            principal=None, referencia=None, analisis=""):
     """simulaciones: {nombre: (curva, operaciones)} solo del periodo en vivo."""
-    principal = "cruce_medias"
+    principal = principal or config.MODELO_VIVO
+    referencia = referencia or "referencia"
     curva, ops = simulaciones[principal]
-    ref_curva, _ = simulaciones["comprar_y_mantener"]
     dias = len(curva)
 
     v0, v1 = config.CAPITAL_INICIAL_COP, curva["valor_cop"].iloc[-1]
@@ -53,9 +54,10 @@ def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo
     w("")
     w("| Activo | Valor | % cartera |")
     w("|---|---|---|")
-    for a in config.ACTIVOS:
+    for a in [c[4:] for c in curva.columns if c.startswith("pos_")]:
         val = curva[f"pos_{a}"].iloc[-1]
-        w(f"| {a} | {cop(val)} | {val / v1:.1%} |")
+        if val > 0:
+            w(f"| {a} ({config.UNIVERSO.get(a, (a,))[0]}) | {cop(val)} | {val / v1:.1%} |")
     w(f"| Efectivo | {cop(efectivo)} | {efectivo / v1:.1%} |")
     w("")
 
@@ -70,7 +72,7 @@ def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo
         w("- Ninguna operación. Las señales no cambiaron, así que no había motivo para operar.")
     w("")
 
-    w("## 4. Análisis de mercado")
+    w("## 4. Análisis técnico rápido")
     w("")
     w("| Activo | Cierre | Día | 20 días | RSI14 | Tendencia 50/200 | Vol. 20d |")
     w("|---|---|---|---|---|---|---|")
@@ -84,7 +86,7 @@ def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo
         w(f"- RSI por encima de 70 (posible sobrecompra): {', '.join(sobre)}.")
     if bajo:
         w(f"- RSI por debajo de 30 (posible sobreventa): {', '.join(bajo)}.")
-    w("- Noticias y datos macro: el sistema todavía no tiene una fuente automática y verificable. No se incluyen para no inventar nada.")
+    w("- Noticias: el sistema no tiene una fuente automática y verificable, así que no las incluye para no inventar nada. El contexto macro medible está en la sección de análisis.")
     malos = calidad.get("USDCOP", {}).get("datos_erroneos_descartados", 0)
     w(f"- Calidad de datos: {malos} valores erróneos de la tasa USD/COP descartados en el histórico.")
     w("")
@@ -97,24 +99,20 @@ def generar(hoy, tasa, tasa_fecha, simulaciones, tecnico, calidad, metricas_vivo
         w(f"| {nombre} | {cop(m['valor_final_cop'])} | {pct(m['rentabilidad_total'])} | {pct(m['rentabilidad_usd'])} | "
           f"{m['max_drawdown']:.1%} | {m['num_operaciones']} |")
     w("")
-    w(f"- Recordatorio del backtest (fase 1): en el periodo de prueba 2022–2026 el cruce de medias rindió menos que comprar y mantener, aunque con caídas menores.")
+    w("- Los modelos distintos del modelo en vivo se simulan en la sombra: no deciden nada, solo se miden con datos reales desde el inicio en vivo.")
+    w("- Recordatorio del backtest (fase 4): en la prueba 2022–2026 ningún modelo activo superó a la referencia multi-mercado en rentabilidad por unidad de caída.")
     w("- Cambios propuestos: ninguno. No se ajustan parámetros por resultados de pocos días.")
     w("")
 
-    w("## 6. Perspectiva siguiente jornada")
-    w("")
-    cerca = [f"{a} ({pct(r['distancia_cruce'])})" for a, r in tecnico.iterrows() if abs(r["distancia_cruce"]) < 0.01]
-    if cerca:
-        w(f"- Activos a menos de un 1 % de un cruce de medias, que podría generar operación: {', '.join(cerca)}.")
-    else:
-        w("- Ningún activo está a menos de un 1 % de un cruce de medias. Es poco probable que haya operaciones mañana.")
-    w("- La señal solo cambia con cruces de medias. Un movimiento brusco en un día no la altera por sí solo.")
-    w("")
+    w(analisis)
 
-    w("## 7. Conclusión del director")
+    w("## 6. Conclusión del director")
     w("")
-    m_mod, m_ref = metricas_vivo[principal], metricas_vivo["comprar_y_mantener"]
-    if dias < config.DIAS_MINIMOS_EVALUACION:
+    m_mod, m_ref = metricas_vivo[principal], metricas_vivo[referencia]
+    if principal == referencia:
+        w(f"El modelo en vivo es la propia referencia (comprar y mantener diversificado), porque ningún modelo activo pasó el protocolo. "
+          f"Con {dias} sesiones, lo útil es comparar los modelos en la sombra: hasta {config.DIAS_MINIMOS_EVALUACION} sesiones, cualquier diferencia es ruido.")
+    elif dias < config.DIAS_MINIMOS_EVALUACION:
         w(f"Con {dias} sesiones en vivo no hay evidencia suficiente para decir si el sistema mejora o empeora "
           f"(el mínimo fijado es {config.DIAS_MINIMOS_EVALUACION}). Diferencia actual frente a comprar y mantener: "
           f"{pct(m_mod['rentabilidad_total'] - m_ref['rentabilidad_total'])}. Es ruido hasta que se demuestre lo contrario.")
