@@ -1,0 +1,36 @@
+name: Investigacion (backtests)
+
+# Se lanza a mano desde la pestana Actions. Ejecuta el protocolo de la fase
+# indicada con datos reales de Yahoo Finance y guarda el resultado.
+on:
+  workflow_dispatch:
+    inputs:
+      fase:
+        description: "Script a ejecutar (por ejemplo investigacion_fase4.py)"
+        required: true
+        default: "investigacion_fase4.py"
+
+permissions:
+  contents: write
+
+jobs:
+  investigacion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Ejecutar protocolo
+        run: |
+          mkdir -p resultados
+          python "${{ inputs.fase }}" 2>&1 | tee "resultados/$(basename "${{ inputs.fase }}" .py).log"
+      - name: Guardar resultados en el repositorio
+        run: |
+          git config user.name "ai-investor-bot"
+          git config user.email "actions@github.com"
+          git add -f resultados/*.json resultados/*.log
+          git diff --cached --quiet || git commit -m "Resultados de ${{ inputs.fase }} $(date -u +%F)"
+          git pull --rebase && git push

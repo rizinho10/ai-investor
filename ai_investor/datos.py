@@ -84,3 +84,49 @@ def revisar_calidad(precios):
             "saltos_mayores_20pct": int((cambios > 0.20).sum()),
         }
     return informe
+
+
+def alinear_calendario(precios, referencia="SPY"):
+    """Deja solo los dias en que abre la bolsa de Nueva York.
+
+    Las criptomonedas cotizan todos los dias: se toma su ultimo precio conocido
+    en cada dia bursatil (nunca uno posterior). Los huecos iniciales (activos
+    que aun no existian) se dejan vacios.
+    """
+    dias = precios[referencia].dropna().index
+    completos = precios.ffill()
+    return completos.reindex(dias)
+
+
+def preparar_universo(activos=None, inicio=config.FECHA_INICIO):
+    """Fase 4: descarga el universo multi-mercado y la tasa USD/COP.
+
+    Devuelve (precios_usd, usdcop, calidad). Los activos sin datos se quitan y
+    se anotan en `calidad["descartados"]`.
+    """
+    activos = activos or config.ACTIVOS_UNIVERSO
+    crudo = descargar_precios(activos, inicio)
+    vacios = [a for a in activos if a not in crudo.columns or crudo[a].dropna().empty]
+    crudo = crudo[[a for a in activos if a not in vacios]]
+    precios_usd = alinear_calendario(crudo)
+
+    usdcop = descargar_precios([config.TICKER_USDCOP], inicio)[config.TICKER_USDCOP]
+    usdcop, descartados = limpiar_tasa(usdcop)
+    usdcop = usdcop.reindex(precios_usd.index.union(usdcop.index)).ffill().reindex(precios_usd.index)
+    validos = usdcop.notna()
+    precios_usd, usdcop = precios_usd[validos], usdcop[validos]
+
+    calidad = revisar_calidad(precios_usd)
+    calidad["USDCOP"] = {"datos_erroneos_descartados": descartados}
+    calidad["descartados"] = vacios
+    return precios_usd, usdcop, calidad
+
+
+def descargar_macro(inicio=config.FECHA_INICIO):
+    """Indicadores de contexto. Si alguno falla, se sigue sin el (y se dice)."""
+    try:
+        macro = descargar_precios(list(config.MACRO), inicio)
+    except Exception as e:  # el analisis no debe caerse por un indicador
+        print(f"Aviso: no se pudieron descargar los indicadores macro ({e}).")
+        return pd.DataFrame()
+    return macro.ffill()
