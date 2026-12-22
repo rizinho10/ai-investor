@@ -1,0 +1,14 @@
+fecha,estrategia,activo,tipo,precio_cop,unidades,importe_cop,comision_cop,motivo
+2026-12-21,referencia,BTC-USD,COMPRA,155426745.69,1.6e-05,2500.0,12.5,peso objetivo 5%
+2026-12-21,referencia,ETH-USD,COMPRA,5158384.07,0.000485,2500.0,12.5,peso objetivo 5%
+2026-12-21,referencia,SPY,COMPRA,2449914.86,0.00157,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,QQQ,COMPRA,2270763.11,0.001694,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,EFA,COMPRA,330337.26,0.011643,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,EEM,COMPRA,192716.28,0.019958,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,COLO,COMPRA,142343.45,0.02702,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,VNQ,COMPRA,319653.15,0.012032,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,IEF,COMPRA,303844.65,0.012658,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,TLT,COMPRA,267873.63,0.014358,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,TIP,COMPRA,348590.73,0.011033,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,GLD,COMPRA,1109575.57,0.003466,3846.15,19.23,peso objetivo 8%
+2026-12-21,referencia,DBC,COMPRA,95319.87,0.04035,3846.15,19.23,peso objetivo 8%
