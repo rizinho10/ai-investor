@@ -1,4 +1,4 @@
-# INFORME DIARIO — AI INVESTOR — 2026-12-22
+# INFORME DIARIO — AI INVESTOR — 2026-12-23
 
 > Simulación. Ningún valor de este informe corresponde a dinero real ni es una recomendación de inversión.
 > Datos: Yahoo Finance (yfinance), último cierre disponible 2026-12-21. Generado automáticamente.
@@ -34,8 +34,8 @@
 
 ## 3. Movimientos del día
 
-- COMPRA BTC-USD: 2.500 COP a 155,426,746 COP/unidad, comisión 12 COP. Motivo: peso objetivo 5%.
-- COMPRA ETH-USD: 2.500 COP a 5,158,384 COP/unidad, comisión 12 COP. Motivo: peso objetivo 5%.
+- COMPRA BTC-USD: 2.500 COP a 150,664,075 COP/unidad, comisión 12 COP. Motivo: peso objetivo 5%.
+- COMPRA ETH-USD: 2.500 COP a 4,975,905 COP/unidad, comisión 12 COP. Motivo: peso objetivo 5%.
 - COMPRA SPY: 3.846 COP a 2,449,915 COP/unidad, comisión 19 COP. Motivo: peso objetivo 8%.
 - COMPRA QQQ: 3.846 COP a 2,270,763 COP/unidad, comisión 19 COP. Motivo: peso objetivo 8%.
 - COMPRA EFA: 3.846 COP a 330,337 COP/unidad, comisión 19 COP. Motivo: peso objetivo 8%.
@@ -63,9 +63,10 @@
 | TIP | 104.08 USD | -0.14% | -0.87% | 40.8 | bajista (-0.97%) | 4.0% |
 | GLD | 331.29 USD | -0.81% | +2.61% | 40.9 | bajista (-9.71%) | 28.6% |
 | DBC | 28.46 USD | -2.43% | -2.93% | 34.9 | alcista (+2.82%) | 18.8% |
-| BTC-USD | 46406.33 USD | +1.54% | -21.08% | 30.2 | bajista (-6.12%) | 77.2% |
-| ETH-USD | 1540.16 USD | +1.67% | -4.90% | 42.3 | bajista (-7.20%) | 66.7% |
+| BTC-USD | 44984.32 USD | -1.57% | -23.49% | 27.0 | bajista (-6.15%) | 76.6% |
+| ETH-USD | 1485.67 USD | -1.92% | -8.26% | 38.3 | bajista (-7.24%) | 66.6% |
 
+- RSI por debajo de 30 (posible sobreventa): BTC-USD.
 - Noticias: el sistema no tiene una fuente automática y verificable, así que no las incluye para no inventar nada. El contexto macro medible está en la sección de análisis.
 - Calidad de datos: 7 valores erróneos de la tasa USD/COP descartados en el histórico.
 
@@ -87,12 +88,12 @@
 ### Contexto general
 
 - Bolsa de EE. UU.: el S&P 500 está por debajo de su media de 200 días (-0.1%). Tendencia de fondo bajista: prudencia.
-- Miedo del mercado (VIX): 17.0, nivel de normal.
-- Curva de tipos EE. UU.: bono a 10 años 5.01 %, letra a 3 meses 4.30 %, diferencia +0.71 puntos. Pendiente positiva: sin señal de recesión por este lado.
-- Dólar global (DXY): +5.1% en 3 meses, sobre su media de 200 días.
-- Petróleo WTI: -11.6% en 3 meses, bajo su media de 200 días.
+- Miedo del mercado (VIX): 17.4, nivel de normal.
+- Curva de tipos EE. UU.: bono a 10 años 5.01 %, letra a 3 meses 4.33 %, diferencia +0.68 puntos. Pendiente positiva: sin señal de recesión por este lado.
+- Dólar global (DXY): +4.8% en 3 meses, sobre su media de 200 días.
+- Petróleo WTI: -11.2% en 3 meses, bajo su media de 200 días.
 - Peso colombiano: 3,349 COP por dólar, +4.6% en 3 meses. Si el dólar sube frente al peso, los activos en dólares valen más en pesos (y al revés).
-- Cripto: Bitcoin -46.1% en 3 meses, bajo su media de 200 días.
+- Cripto: Bitcoin -47.8% en 3 meses, bajo su media de 200 días.
 - **Lectura del régimen: mixto** (1 señal de riesgo de 3 posibles: tendencia del S&P 500, VIX ≥ 25, curva invertida).
 
 ### Ficha de cada mercado
@@ -110,8 +111,8 @@
 | TIP | Bonos ligados a la inflacion EE. UU. | -0.2% | -0.5% | -1.2% | -1.6% | 5% | -3.0% | 41 | Evitar |
 | GLD | Oro | -1.2% | -17.2% | -15.9% | -15.6% | 27% | -33.2% | 41 | Evitar |
 | DBC | Cesta de materias primas (petroleo, metales, agricolas) | -3.9% | -12.3% | +34.9% | -5.7% | 19% | -16.5% | 35 | Vigilar |
-| BTC-USD | Bitcoin | -25.0% | -46.1% | -27.6% | -34.1% | 51% | -52.1% | 30 | Evitar |
-| ETH-USD | Ethereum | -12.3% | -44.0% | -37.9% | -26.2% | 52% | -54.1% | 42 | Evitar |
+| BTC-USD | Bitcoin | -27.3% | -47.8% | -27.6% | -36.1% | 50% | -53.6% | 27 | Evitar |
+| ETH-USD | Ethereum | -15.4% | -46.0% | -37.9% | -28.8% | 52% | -55.7% | 38 | Evitar |
 
 \* 12 meses sin contar el último (así se mide el momentum en los estudios académicos).
 
