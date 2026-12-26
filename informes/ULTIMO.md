@@ -1,4 +1,4 @@
-# INFORME DIARIO — AI INVESTOR — 2026-12-25
+# INFORME DIARIO — AI INVESTOR — 2026-12-26
 
 > Simulación. Ningún valor de este informe corresponde a dinero real ni es una recomendación de inversión.
 > Datos: Yahoo Finance (yfinance), último cierre disponible 2026-12-24. Generado automáticamente.
@@ -7,9 +7,9 @@
 
 - Modelo en vivo: `referencia` (versión 0.4.0), desde 2026-12-21 (4 sesiones).
 - Valor inicial: 50.000 COP (14.93 USD).
-- Valor actual: 51.288 COP (14.97 USD).
-- Resultado simulado: 1.288 COP, de los cuales 237 COP se fueron en comisiones hipotéticas.
-- Rentabilidad del día: -1.27%. Acumulada en COP: +2.58%. Acumulada en USD: +0.25%.
+- Valor actual: 51.475 COP (15.02 USD).
+- Resultado simulado: 1.475 COP, de los cuales 237 COP se fueron en comisiones hipotéticas.
+- Rentabilidad del día: -0.91%. Acumulada en COP: +2.95%. Acumulada en USD: +0.62%.
 - Aportes adicionales: 0 COP.
 - Tasa USD/COP usada: 3,427 (2026-12-24, Yahoo Finance).
 
@@ -17,19 +17,19 @@
 
 | Activo | Valor | % cartera |
 |---|---|---|
-| SPY (Acciones EE. UU. (S&P 500)) | 3.982 COP | 7.8% |
+| SPY (Acciones EE. UU. (S&P 500)) | 3.982 COP | 7.7% |
 | QQQ (Tecnologicas EE. UU. (Nasdaq 100)) | 3.952 COP | 7.7% |
 | EFA (Acciones de paises desarrollados sin EE. UU.) | 4.015 COP | 7.8% |
 | EEM (Acciones de mercados emergentes) | 3.906 COP | 7.6% |
-| COLO (Acciones de Colombia (Global X MSCI Colombia, antes GXG)) | 3.984 COP | 7.8% |
+| COLO (Acciones de Colombia (Global X MSCI Colombia, antes GXG)) | 3.984 COP | 7.7% |
 | VNQ (Inmobiliario cotizado EE. UU. (REIT)) | 4.042 COP | 7.9% |
-| IEF (Bonos del Tesoro EE. UU. 7-10 anos) | 3.936 COP | 7.7% |
+| IEF (Bonos del Tesoro EE. UU. 7-10 anos) | 3.936 COP | 7.6% |
 | TLT (Bonos del Tesoro EE. UU. 20+ anos) | 3.920 COP | 7.6% |
-| TIP (Bonos ligados a la inflacion EE. UU.) | 3.937 COP | 7.7% |
+| TIP (Bonos ligados a la inflacion EE. UU.) | 3.937 COP | 7.6% |
 | GLD (Oro) | 3.949 COP | 7.7% |
 | DBC (Cesta de materias primas (petroleo, metales, agricolas)) | 3.913 COP | 7.6% |
-| BTC-USD (Bitcoin) | 2.672 COP | 5.2% |
-| ETH-USD (Ethereum) | 2.624 COP | 5.1% |
+| BTC-USD (Bitcoin) | 2.797 COP | 5.4% |
+| ETH-USD (Ethereum) | 2.686 COP | 5.2% |
 | Efectivo | 2.456 COP | 4.8% |
 
 ## 3. Movimientos del día
@@ -51,8 +51,8 @@
 | TIP | 104.12 USD | -0.12% | -0.92% | 42.1 | bajista (-0.91%) | 3.7% |
 | GLD | 332.44 USD | +0.34% | +1.52% | 42.5 | bajista (-9.96%) | 25.0% |
 | DBC | 28.3 USD | -0.49% | -3.31% | 34.6 | alcista (+1.81%) | 18.7% |
-| BTC-USD | 46998.79 USD | +0.00% | -22.16% | 34.8 | bajista (-8.68%) | 79.1% |
-| ETH-USD | 1524.11 USD | +0.00% | -9.86% | 42.2 | bajista (-9.57%) | 64.8% |
+| BTC-USD | 49187.5 USD | +4.66% | -18.53% | 40.9 | bajista (-8.64%) | 81.6% |
+| ETH-USD | 1560.0 USD | +2.35% | -7.73% | 45.4 | bajista (-9.55%) | 65.6% |
 
 - Noticias: el sistema no tiene una fuente automática y verificable, así que no las incluye para no inventar nada. El contexto macro medible está en la sección de análisis.
 - Calidad de datos: 7 valores erróneos de la tasa USD/COP descartados en el histórico.
@@ -61,10 +61,10 @@
 
 | Estrategia | Valor | Rent. COP | Rent. USD | Máx. caída | Operaciones |
 |---|---|---|---|---|---|
-| referencia | 51.288 COP | +2.58% | +0.25% | -1.3% | 13 |
+| referencia | 51.475 COP | +2.95% | +0.62% | -0.9% | 13 |
 | tendencia | 50.461 COP | +0.92% | -1.36% | -0.4% | 4 |
-| paridad_riesgo | 51.209 COP | +2.42% | +0.10% | -1.4% | 13 |
-| analista | 51.142 COP | +2.28% | -0.03% | -1.1% | 4 |
+| paridad_riesgo | 51.314 COP | +2.63% | +0.30% | -1.2% | 13 |
+| analista | 51.143 COP | +2.29% | -0.03% | -1.1% | 4 |
 
 - Los modelos distintos del modelo en vivo se simulan en la sombra: no deciden nada, solo se miden con datos reales desde el inicio en vivo.
 - Recordatorio del backtest (fase 4): en la prueba 2022–2026 ningún modelo activo superó a la referencia multi-mercado en rentabilidad por unidad de caída.
@@ -80,7 +80,7 @@
 - Dólar global (DXY): +4.8% en 3 meses, sobre su media de 200 días.
 - Petróleo WTI: -12.6% en 3 meses, bajo su media de 200 días.
 - Peso colombiano: 3,427 COP por dólar, +2.1% en 3 meses. Si el dólar sube frente al peso, los activos en dólares valen más en pesos (y al revés).
-- Cripto: Bitcoin -44.1% en 3 meses, bajo su media de 200 días.
+- Cripto: Bitcoin -41.5% en 3 meses, bajo su media de 200 días.
 - **Lectura del régimen: favorable** (0 señales de riesgo de 3 posibles: tendencia del S&P 500, VIX ≥ 25, curva invertida).
 
 ### Ficha de cada mercado
@@ -98,8 +98,8 @@
 | TIP | Bonos ligados a la inflacion EE. UU. | -0.6% | +0.5% | -0.6% | -1.5% | 4% | -3.0% | 42 | Evitar |
 | GLD | Oro | +2.1% | -15.5% | -21.3% | -14.9% | 27% | -33.0% | 43 | Evitar |
 | DBC | Cesta de materias primas (petroleo, metales, agricolas) | -2.5% | -13.2% | +28.2% | -6.3% | 18% | -17.0% | 35 | Vigilar |
-| BTC-USD | Bitcoin | -21.3% | -44.1% | -31.6% | -33.0% | 53% | -51.5% | 35 | Evitar |
-| ETH-USD | Ethereum | -9.2% | -43.4% | -43.4% | -26.7% | 53% | -54.6% | 42 | Evitar |
+| BTC-USD | Bitcoin | -17.7% | -41.5% | -31.6% | -29.9% | 54% | -49.3% | 41 | Evitar |
+| ETH-USD | Ethereum | -7.0% | -42.0% | -43.4% | -25.0% | 53% | -53.5% | 45 | Evitar |
 
 \* 12 meses sin contar el último (así se mide el momentum en los estudios académicos).
 
@@ -113,13 +113,13 @@
 
 ### Riesgo de la cartera actual
 
-- Volatilidad prevista: 14.2% anual (objetivo del sistema: 10%).
-- En un mes malo (1 de cada 20), la cartera perdería al menos -6.8% (unos 3.509 COP). En los meses peores que ese, la pérdida media es -8.4% (4.331 COP). Calculado con los últimos 5 años reales (VaR y CVaR al 95 %).
+- Volatilidad prevista: 14.4% anual (objetivo del sistema: 10%).
+- En un mes malo (1 de cada 20), la cartera perdería al menos -6.9% (unos 3.548 COP). En los meses peores que ese, la pérdida media es -8.5% (4.378 COP). Calculado con los últimos 5 años reales (VaR y CVaR al 95 %).
 - Si se repitiera una crisis pasada con la cartera de hoy (sin que el modelo reaccione):
-  - Covid (feb-mar 2020): -22.4%, unos -11.478 COP.
-  - Subida de tipos 2022: -23.2%, unos -11.902 COP.
-  - Venta de diciembre 2018: -12.0%, unos -6.145 COP.
-  - Desplome cripto 2018: -14.6%, unos -7.466 COP.
+  - Covid (feb-mar 2020): -22.4%, unos -11.550 COP.
+  - Subida de tipos 2022: -23.3%, unos -12.016 COP.
+  - Venta de diciembre 2018: -12.1%, unos -6.215 COP.
+  - Desplome cripto 2018: -14.8%, unos -7.621 COP.
   El modelo en vivo (comprar y mantener) no reacciona a las caídas: estas cifras son lo que se perdería de verdad.
 
 ### Opinión del analista
