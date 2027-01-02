@@ -1,4 +1,4 @@
-# INFORME DIARIO — AI INVESTOR — 2027-01-01
+# INFORME DIARIO — AI INVESTOR — 2027-01-02
 
 > Simulación. Ningún valor de este informe corresponde a dinero real ni es una recomendación de inversión.
 > Datos: Yahoo Finance (yfinance), último cierre disponible 2026-12-31. Generado automáticamente.
@@ -7,9 +7,9 @@
 
 - Modelo en vivo: `referencia` (versión 0.4.0), desde 2026-12-21 (8 sesiones).
 - Valor inicial: 50.000 COP (14.93 USD).
-- Valor actual: 51.286 COP (14.75 USD).
-- Resultado simulado: 1.286 COP, de los cuales 237 COP se fueron en comisiones hipotéticas.
-- Rentabilidad del día: +1.24%. Acumulada en COP: +2.57%. Acumulada en USD: -1.21%.
+- Valor actual: 51.256 COP (14.74 USD).
+- Resultado simulado: 1.256 COP, de los cuales 237 COP se fueron en comisiones hipotéticas.
+- Rentabilidad del día: +1.18%. Acumulada en COP: +2.51%. Acumulada en USD: -1.27%.
 - Aportes adicionales: 0 COP.
 - Tasa USD/COP usada: 3,477 (2026-12-31, Yahoo Finance).
 
@@ -28,8 +28,8 @@
 | TIP (Bonos ligados a la inflacion EE. UU.) | 3.970 COP | 7.7% |
 | GLD (Oro) | 3.940 COP | 7.7% |
 | DBC (Cesta de materias primas (petroleo, metales, agricolas)) | 3.956 COP | 7.7% |
-| BTC-USD (Bitcoin) | 2.882 COP | 5.6% |
-| ETH-USD (Ethereum) | 2.786 COP | 5.4% |
+| BTC-USD (Bitcoin) | 2.846 COP | 5.6% |
+| ETH-USD (Ethereum) | 2.791 COP | 5.4% |
 | Efectivo | 2.456 COP | 4.8% |
 
 ## 3. Movimientos del día
@@ -51,8 +51,8 @@
 | TIP | 103.46 USD | -0.49% | -0.58% | 32.6 | bajista (-0.91%) | 3.5% |
 | GLD | 326.88 USD | +1.44% | -2.54% | 40.8 | bajista (-10.46%) | 24.6% |
 | DBC | 28.19 USD | +2.47% | -6.66% | 39.5 | alcista (+0.35%) | 19.2% |
-| BTC-USD | 49938.2 USD | +0.00% | -15.17% | 44.1 | bajista (-11.80%) | 83.5% |
-| ETH-USD | 1594.56 USD | +0.00% | -3.07% | 49.0 | bajista (-12.29%) | 67.4% |
+| BTC-USD | 49323.19 USD | -1.23% | -16.21% | 42.8 | bajista (-11.81%) | 83.5% |
+| ETH-USD | 1597.61 USD | +0.19% | -2.88% | 49.3 | bajista (-12.29%) | 67.4% |
 
 - RSI por debajo de 30 (posible sobreventa): TLT.
 - Noticias: el sistema no tiene una fuente automática y verificable, así que no las incluye para no inventar nada. El contexto macro medible está en la sección de análisis.
@@ -62,9 +62,9 @@
 
 | Estrategia | Valor | Rent. COP | Rent. USD | Máx. caída | Operaciones |
 |---|---|---|---|---|---|
-| referencia | 51.286 COP | +2.57% | -1.21% | -2.5% | 13 |
+| referencia | 51.256 COP | +2.51% | -1.27% | -2.5% | 13 |
 | tendencia | 50.132 COP | +0.26% | -3.43% | -1.5% | 4 |
-| paridad_riesgo | 51.250 COP | +2.50% | -1.28% | -2.4% | 13 |
+| paridad_riesgo | 51.231 COP | +2.46% | -1.32% | -2.4% | 13 |
 | analista | 50.405 COP | +0.81% | -2.91% | -3.9% | 4 |
 
 - Los modelos distintos del modelo en vivo se simulan en la sombra: no deciden nada, solo se miden con datos reales desde el inicio en vivo.
@@ -79,9 +79,9 @@
 - Miedo del mercado (VIX): 17.7, nivel de normal.
 - Curva de tipos EE. UU.: bono a 10 años 5.20 %, letra a 3 meses 4.31 %, diferencia +0.89 puntos. Pendiente positiva: sin señal de recesión por este lado.
 - Dólar global (DXY): +5.4% en 3 meses, sobre su media de 200 días.
-- Petróleo WTI: -11.5% en 3 meses, bajo su media de 200 días.
+- Petróleo WTI: -11.2% en 3 meses, bajo su media de 200 días.
 - Peso colombiano: 3,477 COP por dólar, +5.0% en 3 meses. Si el dólar sube frente al peso, los activos en dólares valen más en pesos (y al revés).
-- Cripto: Bitcoin -41.1% en 3 meses, bajo su media de 200 días.
+- Cripto: Bitcoin -41.9% en 3 meses, bajo su media de 200 días.
 - **Lectura del régimen: mixto** (1 señal de riesgo de 3 posibles: tendencia del S&P 500, VIX ≥ 25, curva invertida).
 
 ### Ficha de cada mercado
@@ -99,8 +99,8 @@
 | TIP | Bonos ligados a la inflacion EE. UU. | -0.8% | +0.0% | -1.2% | -2.1% | 4% | -3.6% | 33 | Evitar |
 | GLD | Oro | -1.1% | -14.6% | -17.1% | -15.7% | 26% | -34.1% | 41 | Evitar |
 | DBC | Cesta de materias primas (petroleo, metales, agricolas) | -5.8% | -13.9% | +32.2% | -6.6% | 18% | -17.3% | 39 | Vigilar |
-| BTC-USD | Bitcoin | -16.2% | -41.1% | -32.6% | -28.3% | 54% | -48.5% | 44 | Evitar |
-| ETH-USD | Ethereum | -4.0% | -41.1% | -44.1% | -22.9% | 54% | -52.5% | 49 | Evitar |
+| BTC-USD | Bitcoin | -17.3% | -41.9% | -32.6% | -29.2% | 54% | -49.1% | 43 | Evitar |
+| ETH-USD | Ethereum | -3.9% | -41.0% | -44.1% | -22.7% | 54% | -52.4% | 49 | Evitar |
 
 \* 12 meses sin contar el último (así se mide el momentum en los estudios académicos).
 
@@ -115,12 +115,12 @@
 ### Riesgo de la cartera actual
 
 - Volatilidad prevista: 14.4% anual (objetivo del sistema: 10%).
-- En un mes malo (1 de cada 20), la cartera perdería al menos -6.9% (unos 3.556 COP). En los meses peores que ese, la pérdida media es -8.5% (4.382 COP). Calculado con los últimos 5 años reales (VaR y CVaR al 95 %).
+- En un mes malo (1 de cada 20), la cartera perdería al menos -6.9% (unos 3.543 COP). En los meses peores que ese, la pérdida media es -8.5% (4.375 COP). Calculado con los últimos 5 años reales (VaR y CVaR al 95 %).
 - Si se repitiera una crisis pasada con la cartera de hoy (sin que el modelo reaccione):
-  - Covid (feb-mar 2020): -22.3%, unos -11.434 COP.
-  - Subida de tipos 2022: -23.4%, unos -12.002 COP.
-  - Venta de diciembre 2018: -12.1%, unos -6.210 COP.
-  - Desplome cripto 2018: -15.1%, unos -7.732 COP.
+  - Covid (feb-mar 2020): -22.3%, unos -11.425 COP.
+  - Subida de tipos 2022: -23.4%, unos -11.985 COP.
+  - Venta de diciembre 2018: -12.1%, unos -6.199 COP.
+  - Desplome cripto 2018: -15.0%, unos -7.709 COP.
   El modelo en vivo (comprar y mantener) no reacciona a las caídas: estas cifras son lo que se perdería de verdad.
 
 ### Opinión del analista
